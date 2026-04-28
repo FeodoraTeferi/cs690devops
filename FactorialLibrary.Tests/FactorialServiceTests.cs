@@ -1,5 +1,6 @@
 ﻿namespace FactorialService.Tests;
 using FactorialLibrary;
+
 public class FactorialServiceTests
 {
   [Fact]
@@ -8,5 +9,13 @@ public class FactorialServiceTests
     var result = FactorialService.Factorial(0);
     Assert.Equal(1,result);
   }
-}
 
+  // This is the part you are adding
+  [Fact]
+  public void Test_negative()
+  {
+    Assert.Throws<InvalidOperationException>(()=>{
+      var result = FactorialService.Factorial(-1);
+    });
+  }
+}
